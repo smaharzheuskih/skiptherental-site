@@ -559,7 +559,7 @@ footer .soc a{color:#fff; background:rgba(255,255,255,.08); box-shadow:inset 0 0
   <div class="db" id="drawerBody"></div>
 </aside>
 
-<script src="db.js?v=7a29eceb1a"></script>
+<script src="db.js?v=a08c33303b"></script>
 <script>
 (function(){
 "use strict";
@@ -939,8 +939,10 @@ function quoteCarshare(op, trip, opts = {}) {
     };
   }
 
-  const tariff = op.classes?.[cls];
-  if (!tariff) return null;
+  // Some operators sell the same package at another price in another city.
+  const base = op.classes?.[cls];
+  if (!base) return null;
+  const tariff = base.byCity?.[trip.city] ? { ...base, ...base.byCity[trip.city] } : base;
 
   const options = [];
 
